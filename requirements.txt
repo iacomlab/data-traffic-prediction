@@ -1,0 +1,8 @@
+python-dotenv
+
+mongo-manager-juan-palma-borda
+general-utils-juan-palma-borda
+
+pyproj
+networkx
+osmnx
