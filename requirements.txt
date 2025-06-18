@@ -6,3 +6,4 @@ general-utils-juan-palma-borda
 pyproj
 networkx
 osmnx
+tqdm

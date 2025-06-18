@@ -34,7 +34,11 @@ agrupacion_tipos = {
     'theater': 'LUGAR_ACTIVIDAD',
     'store': 'TIENDA',
     'health': 'SALUD',
-    'hospital': 'SALUD'
+    'hospital': 'SALUD',
+    'school': 'EDUCACION',
+    "secondary_school": 'EDUCACION',
+    "university": 'EDUCACION',
+    "primary_school": 'EDUCACION'
 }
 
 
@@ -70,6 +74,7 @@ prioridades_tipos = {
     'OCIO_NOCTURNO': 100,
     'RESTAURACION': 90,
     'SALUD': 80,
+    'EDUCACION': 75,
     'LUGAR_ACTIVIDAD': 70,
     'LUGAR_TURISTICO': 60,
     'ALOJAMIENTO': 40,
