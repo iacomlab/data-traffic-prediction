@@ -1,3 +1,5 @@
+pruebas.py
+data_parquet/*
 .env
 **/.DS_Store
 cache/*

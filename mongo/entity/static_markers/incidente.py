@@ -67,3 +67,18 @@ class Incidencia(ObjetoMongoAbstract, DashMarker):
 
     def __str__(self):
         return f'{self.identificador}: {self.hashcode}'
+
+    @staticmethod
+    def active_in_radius_of_link(link_coord, fecha_link, incidentes:list, max_dist_metros:float):
+        # Calcula punto medio del enlace
+        mid_x = (link_coord[0] + link_coord[0]) / 2
+        mid_y = (link_coord[1] + link_coord[1]) / 2
+        link_midpoint = (mid_x, mid_y)
+
+        for inc in incidentes:
+            if inc["desde"] <= fecha_link <= inc["hasta"]:
+                inc_coord = inc["coordinates"][:2]  # coordenadas UTM
+                dist = ((link_midpoint[0] - inc_coord[0]) ** 2 + (link_midpoint[1] - inc_coord[1]) ** 2) ** 0.5
+                if dist <= max_dist_metros:
+                    return True
+        return False
