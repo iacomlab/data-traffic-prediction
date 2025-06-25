@@ -1,0 +1,70 @@
+digraph UrbanFlow {
+    rankdir=TB;
+    bgcolor=white;
+
+    // Default style
+    node [fontname="Helvetica", fontsize=11, style=filled];
+
+    // Start and End
+    start [label="Start", shape=ellipse, fillcolor=lightgreen];
+    end   [label="End", shape=ellipse, fillcolor=lightgreen];
+
+    // Initial Configuration
+    A1 [label="Select Area (e.g., Teatinos)", shape=rect, fillcolor=navajowhite];
+    A2 [label="Select Radius (meters)", shape=rect, fillcolor=navajowhite];
+    A3 [label="Set GraphML URL", shape=rect, fillcolor=navajowhite];
+    A4 [label="Load Base Graph", shape=parallelogram, fillcolor=lavender, fontname="Helvetica Bold"];
+    A5 [label="Prepare Node Info\n{id, lat, lng}", shape=hexagon, fillcolor=lightskyblue];
+
+    // Static edge loop
+    loop_edges_static [label="More static edges?", shape=diamond, fillcolor=yellow];
+    A6 [label="Extract Static Info:\nosmid, name, src, tgt,\nmaxspeed, oneway, highway", shape=rect, fillcolor=navajowhite];
+    A7 [label="Get lat/lng of source & target", shape=rect, fillcolor=navajowhite];
+    A8 [label="Compute bounding box\n(radius in meters)", shape=rect, fillcolor=navajowhite];
+    A9 [label="MongoDB Query:\nbusStops, metroStops,\nschools, healthCenters", shape=parallelogram, fillcolor=lavender, fontname="Helvetica Bold"];
+    A10 [label="If count > 1:\nmark = 1\nelse = 0", shape=diamond, fillcolor=yellow];
+    A11 [label="Append to link_static_info", shape=rect, fillcolor=palegreen];
+
+    end_loop_static [label="Static edges processed", shape=ellipse, fillcolor=lightgreen];
+
+    // Incidents
+    B1 [label="Load incidents\n(repoIncidents)", shape=parallelogram, fillcolor=lavender, fontname="Helvetica Bold"];
+
+    // Dynamic graph loop
+    loop_graphs_dynamic [label="More dynamic graphs?", shape=diamond, fillcolor=yellow];
+    C3 [label="Get snapshot date", shape=rect, fillcolor=navajowhite];
+    C4 [label="Query Weather DB:\nrain, humidity, temp", shape=parallelogram, fillcolor=lavender, fontname="Helvetica Bold"];
+    C5 [label="Filter active incidents\nby snapshot", shape=rect, fillcolor=navajowhite];
+
+    // Dynamic edge loop
+    loop_edges_dynamic [label="More edges in snapshot?", shape=diamond, fillcolor=yellow];
+    C7 [label="Get static info\nfrom link_static_info", shape=rect, fillcolor=navajowhite];
+    C8 [label="Get dynamic data:\nspeed, traffic_level", shape=rect, fillcolor=navajowhite];
+    C9 [label="Check incidents in bounding box", shape=rect, fillcolor=navajowhite];
+    C10 [label="If incident:\nincident = 1\nelse = 0", shape=diamond, fillcolor=yellow];
+    C11 [label="Append to final record:\nstatic + weather + dynamic + incident", shape=rect, fillcolor=palegreen];
+
+    end_loop_edges_dynamic [label="Snapshot processed", shape=ellipse, fillcolor=lightgreen];
+    end_loop_graphs_dynamic [label="All snapshots processed", shape=ellipse, fillcolor=lightgreen];
+
+    // Flow
+    start -> A1 -> A2 -> A3 -> A4 -> A5 -> loop_edges_static;
+
+    loop_edges_static -> A6 [label="Yes"];
+    A6 -> A7 -> A8 -> A9 -> A10 -> A11 -> loop_edges_static;
+    loop_edges_static -> end_loop_static [label="No"];
+
+    end_loop_static -> B1 -> loop_graphs_dynamic;
+
+    loop_graphs_dynamic -> C3 [label="Yes"];
+    C3 -> C4 -> C5 -> loop_edges_dynamic;
+
+    loop_edges_dynamic -> C7 [label="Yes"];
+    C7 -> C8 -> C9 -> C10 -> C11 -> loop_edges_dynamic;
+    loop_edges_dynamic -> end_loop_edges_dynamic [label="No"];
+
+    end_loop_edges_dynamic -> loop_graphs_dynamic;
+    loop_graphs_dynamic -> end_loop_graphs_dynamic [label="No"];
+
+    end_loop_graphs_dynamic -> end;
+}
