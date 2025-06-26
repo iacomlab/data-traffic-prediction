@@ -11,3 +11,13 @@ pyarrow
 dask
 
 utm
+
+Jupyter
+numpy
+pandas
+matplotlib
+tensorflow
+scikit-learn
+tensorflow-macos
+tensorflow-metal
+openpyxl
