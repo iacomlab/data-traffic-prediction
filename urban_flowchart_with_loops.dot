@@ -66,5 +66,9 @@ digraph UrbanFlow {
     end_loop_edges_dynamic -> loop_graphs_dynamic;
     loop_graphs_dynamic -> end_loop_graphs_dynamic [label="No"];
 
-    end_loop_graphs_dynamic -> end;
+    end_loop_graphs_dynamic -> data_process_1;
+    data_process_1 -> data_process_2;
+    data_process_1 [label="Remove incomplete days", shape=rect, fillcolor=navajowhite];
+    data_process_2 [label="Grouping 8 days block", shape=rect, fillcolor=navajowhite];
+    data_process_2 -> end;
 }
