@@ -12,7 +12,6 @@ digraph UrbanFlow {
     // Initial Configuration
     A1 [label="Select Area (e.g., Teatinos)", shape=rect, fillcolor=navajowhite];
     A2 [label="Select Radius (meters)", shape=rect, fillcolor=navajowhite];
-    A3 [label="Set GraphML URL", shape=rect, fillcolor=navajowhite];
     A4 [label="Load Base Graph", shape=parallelogram, fillcolor=lavender, fontname="Helvetica Bold"];
     A5 [label="Prepare Node Info\n{id, lat, lng}", shape=hexagon, fillcolor=lightskyblue];
 
@@ -48,7 +47,7 @@ digraph UrbanFlow {
     end_loop_graphs_dynamic [label="All snapshots processed", shape=ellipse, fillcolor=lightgreen];
 
     // Flow
-    start -> A1 -> A2 -> A3 -> A4 -> A5 -> loop_edges_static;
+    start -> A1 -> A2 -> A4 -> A5 -> loop_edges_static;
 
     loop_edges_static -> A6 [label="Yes"];
     A6 -> A7 -> A8 -> A9 -> A10 -> A11 -> loop_edges_static;
@@ -68,7 +67,12 @@ digraph UrbanFlow {
 
     end_loop_graphs_dynamic -> data_process_1;
     data_process_1 -> data_process_2;
-    data_process_1 [label="Remove incomplete days", shape=rect, fillcolor=navajowhite];
+    data_process_1 [label="Mix bus stop and meter stop in transportStop", shape=rect, fillcolor=navajowhite];
     data_process_2 [label="Grouping 8 days block", shape=rect, fillcolor=navajowhite];
-    data_process_2 -> end;
+    data_process_3 [label="Remove days with no meteorological data", shape=rect, fillcolor=navajowhite];
+    data_process_4 [label="Sort data based on days and edges", shape=rect, fillcolor=navajowhite];
+    data_process_5 [label="Group days by snapshot lengths (48, 96, 288)", shape=rect, fillcolor=navajowhite];
+    data_process_6 [label="Sort data based on days and edges", shape=rect, fillcolor=navajowhite];
+
+    data_process_2 -> data_process_3 -> data_process_4 -> data_process_5 -> data_process_6;
 }
