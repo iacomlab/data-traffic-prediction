@@ -66,13 +66,14 @@ digraph UrbanFlow {
     loop_graphs_dynamic -> end_loop_graphs_dynamic [label="No"];
 
     end_loop_graphs_dynamic -> data_process_1;
-    data_process_1 -> data_process_2;
+
     data_process_1 [label="Mix bus stop and meter stop in transportStop", shape=rect, fillcolor=navajowhite];
-    data_process_2 [label="Grouping 8 days block", shape=rect, fillcolor=navajowhite];
     data_process_3 [label="Remove days with no meteorological data", shape=rect, fillcolor=navajowhite];
     data_process_4 [label="Sort data based on days and edges", shape=rect, fillcolor=navajowhite];
-    data_process_5 [label="Group days by snapshot lengths (48, 96, 288)", shape=rect, fillcolor=navajowhite];
-    data_process_6 [label="Sort data based on days and edges", shape=rect, fillcolor=navajowhite];
+    data_process_5 [label="Group days by snapshot lengths (48, 96, 288, Outlier days)", shape=rect, fillcolor=navajowhite];
+    data_process_6 [label="Interpolate days with 48 snapshot", shape=rect, fillcolor=navajowhite];
+    data_process_7 [label="Resampling days with 288 snapshot", shape=rect, fillcolor=navajowhite];
+    data_process_8 [label="For the Outlier days, get previous day values ", shape=rect, fillcolor=navajowhite];
 
-    data_process_2 -> data_process_3 -> data_process_4 -> data_process_5 -> data_process_6;
+    data_process_1 -> data_process_3 -> data_process_4 -> data_process_5 -> data_process_6 -> data_process_7 -> data_process_8 -> end;
 }

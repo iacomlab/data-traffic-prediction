@@ -21,3 +21,6 @@ scikit-learn
 tensorflow-macos
 tensorflow-metal
 openpyxl
+joblib
+
+seaborn
