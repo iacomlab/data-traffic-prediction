@@ -1,3 +1,6 @@
+experiments/cache/*
+experiments/tensorboard_logs/*
+experiments/results/*
 pruebas.py
 *.parquet
 .env
