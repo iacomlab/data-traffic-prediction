@@ -9,17 +9,14 @@ digraph UrbanFlow {
     SPLIT [label="Split: Train / Val / Test based on snapshot", shape=box, fillcolor=gold];
 
     PD1 [label="Prepare data for \n model training", shape=ellipse, fillcolor=orange];
-    PD11 [label="Prepare data for \n general models", shape=box, fillcolor=yellow];
     PD12 [label="Prepare data for \n temporal models and snapshot-based", shape=box, fillcolor=lightblue];
     PD13 [label="Prepare data for \n spatio-temporal models \n over full graph", shape=box, fillcolor=violet];
 
     M1 [label="Design architecture and compile models", shape=box, fillcolor=orange];
 
-    M21 [label="XGBoost", shape=box, fillcolor=yellow];
-
     M31 [label="LSTM", shape=box, fillcolor=lightblue];
     M32 [label="CNN", shape=box, fillcolor=lightblue];
-    M33 [label="Transformer", shape=box, fillcolor=lightblue];
+    M33 [label="CNN+LSTM", shape=box, fillcolor=lightblue];
 
     M41 [label="GNN", shape=box, fillcolor=violet];
 
@@ -32,21 +29,18 @@ digraph UrbanFlow {
 
     // Main flow connections
     start -> A1 -> SPLIT -> PD1;
-    PD1 -> PD11;
+
     PD1 -> PD12;
     PD1 -> PD13;
 
-    PD11 -> M1;
     PD12 -> M1;
     PD13 -> M1;
 
-    M1 -> M21;
     M1 -> M31;
     M1 -> M32;
     M1 -> M33;
     M1 -> M41;
 
-    M21 -> EM1;
     M31 -> EM1;
     M32 -> EM1;
     M33 -> EM1;
