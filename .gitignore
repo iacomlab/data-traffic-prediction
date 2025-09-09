@@ -3,6 +3,7 @@ experiments/tensorboard_logs/*
 experiments/results/*
 *.zip
 *.npy
+*.npz
 pruebas.py
 *.parquet
 .env

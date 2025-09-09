@@ -22,3 +22,5 @@ openpyxl
 joblib
 
 seaborn
+spektral
+torch_geometric
